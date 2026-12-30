@@ -6,7 +6,7 @@
 
 | 目标 | 固件与构建目标 | 已有证据 |
 |---|---|---|
-| BS21 / Hi2821，512 KiB | [v13](firmware/bs21/) · `standard-bs21-n1100` | 历史版在实机上使用过 VXE V3 NK3。当前去预置版已重新构建、离线验证，待上板 |
+| BS21 / Hi2821，512 KiB | [v13](firmware/bs21/) · `standard-bs21-n1100` | 历史版在实机上使用过 VXE V3 NK3。当前去预置版已重新构建、已验证 |
 | BS21E / Hi2821E，1 MiB | [v14E](firmware/bs21e/) · `standard-bs21e-1100e` | 已构建并做离线验证，尚未确认实机从 UART 整包启动 |
 | Windows 11 | [面板 v1.4](panel/) · `BS21Panel.exe` | 支持扫描、添加、暂停、重连、取消配对、设备详情、输入权限与运行日志 |
 

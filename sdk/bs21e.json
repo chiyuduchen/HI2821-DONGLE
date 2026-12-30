@@ -1,0 +1,247 @@
+{
+  "build/config/target_config/bs21e/config.py": {
+    "base_sha256": "0f6f3bbced3c197d519a7667e14bf9b4639ba5a4f6d31eddd8ebf3cd121d8181",
+    "edits": [
+      [
+        41,
+        42,
+        [
+          "            '-:libboundscheck', '-:test_usb_unified', '-:at_btc_cmd', 'osal_adapt',\n"
+        ]
+      ]
+    ],
+    "result_sha256": "6727e22ef99adb711ca90b5b1156f599c5456f59813f3f7ec591229470b3d40e"
+  },
+  "build/config/target_config/bs21e/menuconfig/acore/standard_bs21e_1100e.config": {
+    "base_sha256": "d38a654c21ec1d0126f3b955ceaa0f1cbe38074d4029f969bec1e68f2d818a90",
+    "edits": [
+      [
+        23,
+        24,
+        [
+          "CONFIG_USER_FIRMWARE_VERSION=\"14.0.0.1\"\n"
+        ]
+      ],
+      [
+        27,
+        31,
+        [
+          "CONFIG_SYSTEM_MOUSE_PIN_CONFIG=y\n",
+          "\n",
+          "#\n",
+          "# System mouse Pin Configuration\n",
+          "#\n"
+        ]
+      ],
+      [
+        36,
+        36,
+        [
+          "CONFIG_MOUSE_PIN_QDEC_COMMON=5\n",
+          "CONFIG_MOUSE_PIN_NRESET=21\n",
+          "CONFIG_MOUSE_PIN_MONTION=6\n"
+        ]
+      ],
+      [
+        40,
+        48,
+        []
+      ],
+      [
+        614,
+        614,
+        [
+          "CONFIG_DRIVERS_USB_DFU_GADGET=y\n",
+          "CONFIG_DRIVERS_USB_DFU_DOWNLOAD_CALLBACK=y\n",
+          "# CONFIG_DRIVERS_USB_DFU_FINISH_EVENT is not set\n",
+          "CONFIG_DRIVERS_USB_DFU_DRIVE_FREE=y\n"
+        ]
+      ],
+      [
+        774,
+        774,
+        [
+          "# CONFIG_MIDDLEWARE_SUPPORT_UPDATE is not set\n"
+        ]
+      ],
+      [
+        785,
+        785,
+        [
+          "CONFIG_SUPPORT_SLE_BLE_CENTRAL_DEFAULT=y\n",
+          "# CONFIG_SUPPORT_SLE_BLE_PERIPHERAL is not set\n"
+        ]
+      ],
+      [
+        801,
+        822,
+        [
+          "# CONFIG_AT_BLE is not set\n",
+          "# CONFIG_AT_GLE is not set\n"
+        ]
+      ],
+      [
+        856,
+        870,
+        []
+      ]
+    ],
+    "result_sha256": "124c60a2fb3edd15f3ad85af2834ac6c20f45696830629961e853380d05acb1f"
+  },
+  "build/config/target_config/bs21e/target_config.py": {
+    "base_sha256": "72da0b6ac838266077d0fc806f6a30a7de116d36ae82eccb4dbf70067d04fc90",
+    "edits": [
+      [
+        62,
+        63,
+        [
+          "            '-Wl,--cjal-relax', '-Wl,--wrap=uapi_at_cmd_init', '-Wl,--wrap=dfx_init', '-Wl,--wrap=uapi_at_msg_main',\n"
+        ]
+      ]
+    ],
+    "result_sha256": "af71f37e18087d4d35048e3e998a5e85bbc244323047baa0243d4f6549bec13e"
+  },
+  "build/script/build_upg_pkg.py": {
+    "base_sha256": "fd5a0a9790c6f56d53de4c303383d8d78c9ef9e617da6d99fd3e23623372a23b",
+    "edits": [
+      [
+        269,
+        277,
+        [
+          "        str_cmd=' '.join(cmd_list0)\n",
+          "        ret = subprocess.run(str_cmd, shell=True)\n",
+          "        if ret.returncode != 0:\n",
+          "            sys.exit(\"chmod lzma tool failed: %s\" % ret)\n",
+          "    # On Windows run the bundled tool with the existing file permissions.\n"
+        ]
+      ]
+    ],
+    "result_sha256": "6d244f992c96bfd8a4e3cffa37f081e75aa26e5f3b7dc0818fd0896a45838d86"
+  },
+  "drivers/chips/bs21e/board/linker/standard/linker.prelds": {
+    "base_sha256": "4fcca0efb08aa731e4b00bba2aaa4cc6e9b3981b91416da0958c7182b8e5d6f3",
+    "edits": [
+      [
+        700,
+        700,
+        [
+          "    .hid_state (NOLOAD) : ALIGN(8)\n",
+          "    {\n",
+          "        __hid_begin__ = .;\n",
+          "        KEEP(*(.hid_state))\n",
+          "        . = ALIGN(8);\n",
+          "        __hid_end__ = .;\n",
+          "    } > DTCM\n"
+        ]
+      ]
+    ],
+    "result_sha256": "cb7e849fa21abf99398dd83d801a8439189011038f5f0893d392c94a288e7ecf"
+  },
+  "drivers/drivers/driver/sfc/sfc.c": {
+    "base_sha256": "1d607e8e3c2f581cfa6ba5d232c2154ed174f909838ca1a3b38c7fa0c2cab820",
+    "edits": [
+      [
+        29,
+        29,
+        [
+          "/* Cache the RDID already read at initialization. No extra XIP transactions. */\n",
+          "uint32_t v14_flash_jedec;\n"
+        ]
+      ],
+      [
+        146,
+        146,
+        [
+          "    v14_flash_jedec = flash_id;\n"
+        ]
+      ],
+      [
+        471,
+        472,
+        [
+          "#endif\n"
+        ]
+      ]
+    ],
+    "result_sha256": "45ddabacbe9c6f28b1e9875a67c879568fbde24bd189affdabeadb428212d622"
+  },
+  "middleware/chips/bs2x/update/common/upg_common_porting.c": {
+    "base_sha256": "c6a36c834c1212b3b6f425fade70e939f043360792f9a557e450c5a5b1d2f22e",
+    "edits": [
+      [
+        382,
+        383,
+        [
+          "    uint32_t sec_ret = (write_ret == EOK) ? (uint32_t)memcmp(cmp_data, ram_data, size) : 1U;\n"
+        ]
+      ],
+      [
+        475,
+        476,
+        [
+          "#endif\n"
+        ]
+      ]
+    ],
+    "result_sha256": "441474139561ea2226881e919051b8ac3fb8d8da28057a3b2f6027524da8452d"
+  },
+  "middleware/utils/usb_class/f_dfu.c": {
+    "base_sha256": "1ab8f9960754c284399720c36a2a6fa17e14f8b144638271c4d469365e4c6f92",
+    "edits": [
+      [
+        547,
+        547,
+        [
+          "#ifdef CONFIG_DRIVERS_USB_DFU_DOWNLOAD_CALLBACK\n",
+          "  /* Acknowledge a block only when the application worker has consumed it.\n",
+          "   * Do not sleep, erase flash or take a mutex in the control callback. */\n",
+          "  extern int v14_block_status(void);\n",
+          "  int result = v14_block_status();\n",
+          "  if (result < 0)\n",
+          "    {\n",
+          "      dev->dfu_state = USB_DFU_ERROR;\n",
+          "      dev->dfu_status.bStatus = USB_DFU_ERR_WRITE;\n",
+          "      dfu_state = USB_DFU_ERROR;\n",
+          "    }\n",
+          "  else if (result > 0 && dfu_state == USB_DFU_DNLOAD_SYNC)\n",
+          "    {\n",
+          "      *status = dev->dfu_status;\n",
+          "      status->bState = USB_DFU_DNBUSY;\n",
+          "      status->bPollTimeout[0] = 10;\n",
+          "      return USB_DFU_RET_STATUS_LEN;\n",
+          "    }\n",
+          "#endif\n"
+        ]
+      ],
+      [
+        585,
+        585,
+        [
+          "  extern int v14_can_finish(void);\n",
+          "  if ((unsigned int)len > DFU_TRANSFER_SIZE ||\n",
+          "      (len == 0 && (dev->dfu_state == USB_DFU_IDLE || !v14_can_finish())))\n",
+          "    {\n",
+          "      dev->dfu_state = USB_DFU_ERROR;\n",
+          "      return USB_DFU_RET_ERR;\n",
+          "    }\n"
+        ]
+      ]
+    ],
+    "result_sha256": "b3dffb905f090b71a4564452589170bc7499969ac355ac8e320483ca901cd3d0"
+  },
+  "protocol/bt/algorithm/posalg/cal_dis_bs21/CMakeLists.txt": {
+    "base_sha256": "45f758e42cb10015f9e4ea196c6d9d5d17ef1e39402767a88a8123467632dec3",
+    "edits": [
+      [
+        66,
+        69,
+        [
+          "if(LIBS)\n",
+          "    execute_process(COMMAND ${CP} ${LIBS} ${BIN_DIR}/${CHIP}/libs/bluetooth/btc/${TARGET_COMMAND})\n",
+          "endif()\n"
+        ]
+      ]
+    ],
+    "result_sha256": "a7ed801186354b8a4945e7d61197ca7a7e3ba63c7ee21d3dde6a855b5d3bfb29"
+  }
+}

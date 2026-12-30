@@ -1,0 +1,16 @@
+{
+  "bs21": {
+    "loaderboot_sign.bin": "31e43c8987619443d93fc7b9e8e6243b380c23f85ed2b10581b04b26e25b133d",
+    "partition.bin": "1481ace1a416a4154d38de72f0dae56ca35880f105541e12afa64f0e378c9343",
+    "flashboot_sign_a.bin": "b4967ad998f6081f5f8ccfec02acabb5993fd64c032f994615fa36f4b842f98c",
+    "flashboot_sign_b.bin": "b4967ad998f6081f5f8ccfec02acabb5993fd64c032f994615fa36f4b842f98c",
+    "bs21_all_nv.bin": "125e0d48a7775e4c6cd2ecde4262fd87643a9c6017a4ae48b25029d4a667216d"
+  },
+  "bs21e": {
+    "loaderboot_sign.bin": "561cda66357e7d4e5928a17bc8c9ed0723b57347abdc526c8f8e5ab9850ea636",
+    "partition.bin": "99a9abd247ded736a28f82bc099043d3f993e02fe90d3c73b4cf29be313e8f7e",
+    "flashboot_sign_a.bin": "047dc76215702db6ea47bce937d5fd5fb8d977eeb6dbf1ed3923acb51e32ea6c",
+    "flashboot_sign_b.bin": "047dc76215702db6ea47bce937d5fd5fb8d977eeb6dbf1ed3923acb51e32ea6c",
+    "bs21e_all_nv.bin": "1884d32130f82a04f81aaadfdbf8f679603aea0da65ec73d7549cf0d106c7421"
+  }
+}

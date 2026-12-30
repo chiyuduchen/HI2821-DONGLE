@@ -1,0 +1,3 @@
+# BS21E native SDK, using SDK power management and boot code.
+set(SOURCES ${SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/sle_mouse_probe.c PARENT_SCOPE)
+set(PUBLIC_HEADER ${PUBLIC_HEADER} ${CMAKE_CURRENT_SOURCE_DIR} PARENT_SCOPE)

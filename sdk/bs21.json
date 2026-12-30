@@ -1,0 +1,200 @@
+{
+  "build/cmake/build_sign.cmake": {
+    "base_sha256": "5209e993faa122c1178b37b5a2581adc5de7ff1cfcfdf632d6195a481c54dc4c",
+    "edits": [
+      [
+        146,
+        146,
+        [
+          "            file(RELATIVE_PATH DSC_REL_PATH \"${COMPILER_ROOT}/bin\" \"${PROJECT_BINARY_DIR}/${BIN_NAME}_sign.bin\")\n"
+        ]
+      ],
+      [
+        147,
+        148,
+        [
+          "                COMMAND ${CMAKE_OBJCOPY} --enable_sec ${DSC_REL_PATH}\n"
+        ]
+      ],
+      [
+        152,
+        152,
+        [
+          "            file(RELATIVE_PATH DSC_REL_PATH \"${COMPILER_ROOT}/bin\" \"${PROJECT_BINARY_DIR}/${BIN_NAME}.bin\")\n"
+        ]
+      ],
+      [
+        153,
+        154,
+        [
+          "                COMMAND ${CMAKE_OBJCOPY} --enable_sec ${DSC_REL_PATH}\n"
+        ]
+      ]
+    ],
+    "result_sha256": "c5e72cc47ad3ac2edfe1a347e6b942d2e86fd9c11e3ae1ce69f05d5468e9cc0e"
+  },
+  "build/config/target_config/bs21/config.py": {
+    "base_sha256": "738bb84049e5636f6dd6f8621423dee0596a87d5906c5cb23b3258ec56092726",
+    "edits": [
+      [
+        42,
+        43,
+        [
+          "            '-:libboundscheck', '-:test_usb_unified', '-:at_btc_cmd', 'osal_adapt',\n"
+        ]
+      ],
+      [
+        50,
+        51,
+        [
+          "        'sector_cfg': 'bs21-tp78-demo-512k',\n"
+        ]
+      ]
+    ],
+    "result_sha256": "b6f49fc53beadbf6feb351e69ee7af94a82d4f8f3cabd17964faab88e206770b"
+  },
+  "build/config/target_config/bs21/menuconfig/acore/standard_bs21_n1100.config": {
+    "base_sha256": "ce17a9e5c649c2cde752cf9f0995346fc35a81cc9026202b7f46a9176d048dd9",
+    "edits": [
+      [
+        26,
+        27,
+        [
+          "# CONFIG_ENABLE_XF_SUPPORT is not set\n"
+        ]
+      ]
+    ],
+    "result_sha256": "c25e2f818359dd265cbc114c4a5a524209f450c9a70063d3a71312ee0c421efb"
+  },
+  "build/config/target_config/bs21/target_config.py": {
+    "base_sha256": "deff28391144a876492cc3aa92eb3d3f5738ae650fcdef65db38c01365850936",
+    "edits": [
+      [
+        62,
+        63,
+        [
+          "            '-Wl,--cjal-relax', '-Wl,--wrap=uapi_at_cmd_init', '-Wl,--wrap=dfx_init', '-Wl,--wrap=uapi_at_msg_main',\n",
+          "            '-Wl,--wrap=main_init', '-Wl,--wrap=OsMain', '-Wl,--wrap=uapi_systick_init', '-Wl,--wrap=clocks_init', '-Wl,--wrap=uapi_nv_init', '-Wl,--wrap=sw_debug_uart_init',\n"
+        ]
+      ],
+      [
+        79,
+        80,
+        [
+          "        'sector_cfg': 'bs21-tp78-demo-512k',\n"
+        ]
+      ]
+    ],
+    "result_sha256": "5b8921526e61051138245def270d197a48a489b8010b389498079a393bb91d6a"
+  },
+  "drivers/chips/bs21/board/linker/standard/linker.prelds": {
+    "base_sha256": "bdac209e113442dc442eae2a27ec784fbe6d4dcbab26c607b9c708831c6abe6e",
+    "edits": [
+      [
+        654,
+        654,
+        [
+          "    .hid_state (NOLOAD) : ALIGN(8)\n",
+          "    {\n",
+          "        __hid_begin__ = .;\n",
+          "        KEEP(*(.hid_state))\n",
+          "        . = ALIGN(8);\n",
+          "        __hid_end__ = .;\n",
+          "    } > DTCM\n"
+        ]
+      ]
+    ],
+    "result_sha256": "4d6b0bb065121bc9963ad5d762364eb8659cc0a6cd2ea4ae53ae4230ee3bd868"
+  },
+  "protocol/bt/controller/bgtp/bs21.cmake": {
+    "base_sha256": "a7e53581c2e24428c0b906c8a41e4a97a55341bc5390e54fc76ae9e98fe82fd1",
+    "edits": [
+      [
+        39,
+        40,
+        [
+          "        set(LIBS ${CMAKE_CURRENT_SOURCE_DIR}/v7-gitee/standard-bs21e-1100e/lib${COMPONENT_NAME}.a)\n"
+        ]
+      ]
+    ],
+    "result_sha256": "5975a79c00c0df8feff73cc8dfba037a6cc9c535e5d8779bb354b11e8ab3e2cd"
+  },
+  "protocol/bt/host/bg_common/CMakeLists.txt": {
+    "base_sha256": "1809548e8eaf37a9dc76beff2664c14e3361aeb75a1261630265cc95e9229e5a",
+    "edits": [
+      [
+        114,
+        115,
+        [
+          "        set(LIBS ${CMAKE_CURRENT_SOURCE_DIR}/v7-gitee/standard-bs21e-1100e/lib${COMPONENT_NAME}.a)\n"
+        ]
+      ]
+    ],
+    "result_sha256": "2636c74f8678df5bb8bbe9cee465bf26a277a470a2045a99b147b4b1181b9636"
+  },
+  "protocol/bt/host/bt/bt_app.cmake": {
+    "base_sha256": "a1dd03262638f7e5ac5aa08e6d3f1ffca01ed99a9a59c004c99a8772e5694b0d",
+    "edits": [
+      [
+        24,
+        25,
+        [
+          "        set(LIBS ${CMAKE_CURRENT_SOURCE_DIR}/v7-gitee/standard-bs21e-1100e/lib${COMPONENT_NAME}.a)\n"
+        ]
+      ]
+    ],
+    "result_sha256": "cefea33f829bb228aebad7d1f21b9f49a1eb04314db2b04dc8b237c6e5a6e9a9"
+  },
+  "protocol/bt/host/bt/bt_host.cmake": {
+    "base_sha256": "b5407b7ceaae729f9013f6b5be4aa14042f32dcbd4cce096d887c4f98c47318b",
+    "edits": [
+      [
+        33,
+        34,
+        [
+          "        set(LIBS ${CMAKE_CURRENT_SOURCE_DIR}/v7-gitee/standard-bs21e-1100e/lib${COMPONENT_NAME}.a)\n"
+        ]
+      ]
+    ],
+    "result_sha256": "8b4b5812073592b4582549837580340776140b87bc2ff4a4337b5bec9539369d"
+  },
+  "protocol/bt/host/bt/sdk/CMakeLists.txt": {
+    "base_sha256": "873012d937355d99a635db3f599dc8628be98706588f6d265a4d564786d2190f",
+    "edits": [
+      [
+        11,
+        12,
+        [
+          "        set(LIBS ${CMAKE_CURRENT_SOURCE_DIR}/v7-gitee/standard-bs21e-1100e/lib${COMPONENT_NAME}.a)\n"
+        ]
+      ]
+    ],
+    "result_sha256": "f7e6a572f094575ca1c8472d3d67eb350f67fe9af86716f5dae514ae04341f04"
+  },
+  "protocol/bt/host/gle/bth_gle.cmake": {
+    "base_sha256": "17acee7d14a5ce222e7520c6cc9a50623fe79b7095c5a7139d4d36bb6646de82",
+    "edits": [
+      [
+        18,
+        19,
+        [
+          "        set(LIBS ${CMAKE_CURRENT_SOURCE_DIR}/v7-gitee/standard-bs21e-1100e/lib${COMPONENT_NAME}.a)\n"
+        ]
+      ]
+    ],
+    "result_sha256": "d7f76fe795299b5b0e61d7550699922baa5ba980d4b42d3713cf623495576f8e"
+  },
+  "tools/pkg/packet_create.py": {
+    "base_sha256": "c21365390a91c6c2d5ef3683b7211942e9b7e836771462396a4a52cfd60d16df",
+    "edits": [
+      [
+        152,
+        153,
+        [
+          "        with  open(path, 'rb') as subfile:\n"
+        ]
+      ]
+    ],
+    "result_sha256": "da22f7b3db3cc85a86e360935ed1b7bf0e7e9e040324f8f61feb7647c221fd7b"
+  }
+}

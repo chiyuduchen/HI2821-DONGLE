@@ -1,0 +1,8 @@
+{
+  "protocol/bt/controller/bgtp/standard-bs21e-1100e/libbgtp.a": "7bf06c257b89ef5327d745b027e19ae46045455c8f27a9f37d76a3b33530a5e5",
+  "protocol/bt/host/bg_common/standard-bs21e-1100e/libbg_common.a": "9160b253568f354091db10489db75c039dcafa3b42c487464c0c5a37644e3f98",
+  "protocol/bt/host/bt/sdk/standard-bs21e-1100e/libbth_sdk.a": "82e949a93f33d8aefad67fa8b21f00c949fc77733beb1a542d444c24fd1c536c",
+  "protocol/bt/host/bt/standard-bs21e-1100e/libbt_app.a": "119b2597b9afce6ae314525bfa16956d30becc910568625679d32eddb4c454fb",
+  "protocol/bt/host/bt/standard-bs21e-1100e/libbt_host.a": "5205f6ba7995b0c7f88991bbe2025632de751813458978e0e70a228620453790",
+  "protocol/bt/host/gle/standard-bs21e-1100e/libbth_gle.a": "639b42bb1ff9340a17d57bfb0af66ab42ed24a9b6feed8d0c628167f9675870b"
+}
